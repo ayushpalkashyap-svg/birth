@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Rishita</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+.slide{
+  display:none;
+  height:100vh;
+  width:100vw;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+.active{display:block}
+
+/* 🔊 Start Overlay */
+#startScreen{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.85);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+}
+#startScreen button{
+  padding:15px 30px;
+  font-size:22px;
+  border:none;
+  border-radius:30px;
+  background:#ff4081;
+  color:white;
+  cursor:pointer;
+}
+
+/* 🎀 Ribbon */
+.ribbon{
+  position:absolute;
+  top:50%;
+  left:0;
+  width:100%;
+  height:120px;
+  background:#c2185b;
+  animation:openRibbon 2s forwards;
+  z-index:5;
+}
+@keyframes openRibbon{
+  from{height:120px}
+  to{height:0}
+}
+
+/* 🎆 Sparkles */
+.sparkle{
+  position:absolute;
+  font-size:22px;
+  animation:spark 1.5s infinite;
+}
+@keyframes spark{
+  0%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(2)}
+}
+
+/* 🎈 Balloons */
+.balloon{
+  position:absolute;
+  bottom:-150px;
+  font-size:45px;
+  animation:float 6s infinite;
+}
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-1000px)}
+}
+
+/* 🎂 Cake */
+.cake{
+  font-size:90px;
+  animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+  50%{transform:translateY(-20px)}
+}
+
+h1{margin-top:150px;font-size:48px}
+p{font-size:22px;width:70%;margin:auto}
+
+img{
+  width:260px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 START SCREEN -->
+<div id="startScreen">
+  <h1>🎉 Tap to Start 🎶</h1>
+  <button onclick="startCard()">Start Birthday Card</button>
+</div>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎉 SLIDE 1 -->
+<div class="slide active">
+  <div class="ribbon"></div>
+
+  <div class="balloon" style="left:10%">🎈</div>
+  <div class="balloon" style="left:30%">🎈</div>
+  <div class="balloon" style="left:50%">🎈</div>
+  <div class="balloon" style="left:70%">🎈</div>
+  <div class="balloon" style="left:90%">🎈</div>
+
+  <h1>Happy Birthday Rishita 🎉</h1>
+  <div class="cake">🎂</div>
+  <p>A day as special as you 💖</p>
+
+  <div class="sparkle" style="top:20%;left:20%">✨</div>
+  <div class="sparkle" style="top:30%;left:70%">✨</div>
+  <div class="sparkle" style="top:60%;left:40%">✨</div>
+</div>
+
+<!-- 📸 SLIDE 2 -->
+<div class="slide">
+  <h1>Beautiful Memories 📸</h1>
+  <img src="photo.jpg">
+</div>
+
+<!-- ✨ SLIDE 3 -->
+<div class="slide">
+  <h1>Special Wishes ✨</h1>
+  <p>
+    May your life shine brighter every year.  
+    Happiness, success & endless smiles 🌸
+  </p>
+</div>
+
+<!-- 🎶 SLIDE 4 -->
+<div class="slide">
+  <h1>Enjoy the Music 🎶</h1>
+  <p>Have a magical birthday Rishita 💕</p>
+</div>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let index=0;
+let interval;
+
+function startCard(){
+  document.getElementById("bgMusic").play();
+  document.getElementById("startScreen").style.display="none";
+
+  interval=setInterval(()=>{
+    slides[index].classList.remove("active");
+    index=(index+1)%slides.length;
+    slides[index].classList.add("active");
+  },5000);
+}
+</script>
+
+</body>
+</html>
